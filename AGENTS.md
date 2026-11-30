@@ -185,11 +185,11 @@ gh pr create --base main   # 또는 GitHub 화면의 Compare & pull request
 | BE1 계정·인증 | Bacassss | BE 중 1명 |
 | BE2 멘토·탐색 | heedongg | BE 중 1명 |
 | BE3 상담·채팅·배포 | kjinhub | BE 중 1명 |
-| FE1 화면·UI | 정하는 중 | FE2 |
-| FE2 기능·연동 | 정하는 중 | FE1 |
+| FE1 화면·UI | origangjung | BE 중 1명 |
+| FE2 기능·연동 | origangjung | BE 중 1명 |
 | 협업 담당(점검·기록) | 정하는 중 | - |
 
-역할은 주로 맡는 일이지 경계가 아니다. 누구나 어느 레포든 이슈를 가져가 작업할 수 있다.
+역할은 주로 맡는 일이지 경계가 아니다. 누구나 어느 레포든 이슈를 가져가 작업할 수 있다. 프론트(FE1·FE2)는 origangjung 한 명이 맡는다(2026-11-30 결정, Backend #23).
 
 **기록 남기기**: 마일스톤이 끝날 때마다 협업 담당이 docs의 `협업_리포트/`에 한 장을 남긴다. 내용은 닫은 이슈 수, 머지된 PR 수, 리뷰 수, 주요 결정 링크다(집계 명령은 부록 F). 최종 제출 전에는 이 리포트들을 발표 슬라이드 1~2장과 보고서 한 섹션(일정 타임라인, 숫자 요약, 의사결정 사례)으로 옮긴다.
 
@@ -401,6 +401,6 @@ gh pr list -R $R --state merged --search "merged:$FROM..$TO" --limit 500 --json 
 
 **사람**
 
-- [ ] FE1·FE2·협업 담당 정하기
+- [ ] 협업 담당 정하기(FE1·FE2는 origangjung로 정해짐)
 - [ ] frontend에 커밋한 Sung Yong을 org에 초대하기(지금은 담당·리뷰어로 지정할 수 없음)
 - [ ] 고정 이슈 "여기서 시작"(#39)에 이 문서 링크를 넣고 팀 채팅에 공지하기
