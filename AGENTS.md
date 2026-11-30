@@ -10,7 +10,6 @@
 | --- | --- |
 | 팀 | 5역할: BE1 계정·인증, BE2 멘토·탐색, BE3 상담·채팅·배포, FE1 화면·UI, FE2 기능·연동 |
 | 일정 | 1차 제출 2026-12-01, 최종 제출 2026-12-20 |
-| AI 도구 | 대회 규정상 제한 없음. 숨기지 않고 강점으로 보여 준다 |
 | 심사 | 발표 슬라이드·시연·보고서. 여러 학과가 참가하는 대회라 심사위원이 레포를 직접 보지 않는다 |
 | GitHub | org Free 플랜 + private 레포라 브랜치 보호를 켤 수 없다. 규칙과 경고 검사로 지킨다 |
 
@@ -100,7 +99,7 @@ gh pr create --base main   # 또는 GitHub 화면의 Compare & pull request
 - PR 제목도 `<type>: 제목`으로 쓴다. Squash 머지를 하면 이 제목이 `main`의 커밋 메시지가 된다.
 - 본문은 PR 양식을 채운다: 어떤 문제였나(이슈를 읽지 않아도 이해되게), 어떻게 해결했나(핵심 변경과 그렇게 한 이유, 이슈의 해결 방법과 달라진 점), 어떻게 확인했나, `Closes #이슈번호`, 체크리스트.
 - 작업 중에 보여 주고 싶으면 Draft PR로 올리고, 다 되면 Ready for review로 바꾼다.
-- AI 도구가 코드의 상당 부분을 썼으면 `ai-assisted` 라벨을 단다. 커밋에는 AI 흔적을 남기지 않는다.
+- 커밋·PR·이슈 같은 프로젝트 기록에는 특정 도구의 크레딧이나 라벨을 남기지 않는다. 공개가 필요한 경우는 해당 규정에 따른다.
 - PR을 올린 뒤 `main`이 바뀌었으면 `git merge origin/main`으로 반영한다. 이미 올린 커밋은 강제 푸시로 덮지 않는다.
 - 리뷰 지적은 새 커밋으로 고치고, 고친 뒤 해당 댓글에 답한다.
 
@@ -192,7 +191,7 @@ gh pr create --base main   # 또는 GitHub 화면의 Compare & pull request
 
 역할은 주로 맡는 일이지 경계가 아니다. 누구나 어느 레포든 이슈를 가져가 작업할 수 있다.
 
-**기록 남기기**: 마일스톤이 끝날 때마다 협업 담당이 docs의 `협업_리포트/`에 한 장을 남긴다. 내용은 닫은 이슈 수, 머지된 PR 수, 리뷰 수, `ai-assisted` 비율, 주요 결정 링크다(집계 명령은 부록 F). 최종 제출 전에는 이 리포트들을 발표 슬라이드 1~2장과 보고서 한 섹션(일정 타임라인, 숫자 요약, AI 협업 구조도, 의사결정 사례)으로 옮긴다.
+**기록 남기기**: 마일스톤이 끝날 때마다 협업 담당이 docs의 `협업_리포트/`에 한 장을 남긴다. 내용은 닫은 이슈 수, 머지된 PR 수, 리뷰 수, 주요 결정 링크다(집계 명령은 부록 F). 최종 제출 전에는 이 리포트들을 발표 슬라이드 1~2장과 보고서 한 섹션(일정 타임라인, 숫자 요약, 의사결정 사례)으로 옮긴다.
 
 ## 부록: 그대로 복사해 쓰는 파일
 
@@ -284,7 +283,6 @@ Closes #
 - [ ] 로컬 검사를 통과했다
 - [ ] 이슈의 완료 조건을 모두 채웠다
 - [ ] (feat·규칙 파일) 리뷰어를 지정했다
-- [ ] AI가 상당 부분을 썼다면 `ai-assisted` 라벨을 달았다
 ```
 
 예시: "어떤 문제였나요 — 멘토가 종료된 상담 채팅방에 계속 메시지를 보낼 수 있었다." / "어떻게 해결했나요 — 메시지 저장 전에 상담 상태를 확인해, 종료 상태면 409를 돌려주도록 했다. 화면만 막으면 API로 우회할 수 있어서 서버에서 막았다."
@@ -374,8 +372,8 @@ R=SapphireClubCompetition/Backend    # frontend도 같은 방식
 FROM=2026-12-01; TO=2026-12-13       # 마일스톤 기간
 
 gh issue list -R $R --state closed --search "closed:$FROM..$TO" --limit 500 --json number --jq length
-gh pr list -R $R --state merged --search "merged:$FROM..$TO" --limit 500 --json labels,reviews \
-  --jq '{merged: length, reviewed: (map(select((.reviews|length) > 0))|length), ai_assisted: (map(select(any(.labels[]; .name == "ai-assisted")))|length)}'
+gh pr list -R $R --state merged --search "merged:$FROM..$TO" --limit 500 --json reviews \
+  --jq '{merged: length, reviewed: (map(select((.reviews|length) > 0))|length)}'
 ```
 
 ## 적용 체크리스트
@@ -398,7 +396,6 @@ gh pr list -R $R --state merged --search "merged:$FROM..$TO" --limit 500 --json 
 
 - [ ] 세 레포 머지 방식을 Squash만 허용하고 머지 후 브랜치 자동 삭제: `gh repo edit <레포> --enable-squash-merge --enable-merge-commit=false --enable-rebase-merge=false --delete-branch-on-merge`
 - [ ] frontend에 Backend 라벨 복사: `gh label clone SapphireClubCompetition/Backend -R SapphireClubCompetition/frontend`
-- [ ] 두 코드 레포에 `ai-assisted` 라벨 만들기
 - [ ] org Projects 보드를 만들고(할 일 / 진행 중 / 리뷰 / 완료) 두 레포를 연결, 기본 워크플로(추가 → 할 일, 닫힘·머지 → 완료) 켜기
 - [ ] 마일스톤 마감일을 1차 12/01, 최종 12/20 기준으로 다시 잡고 frontend에도 같은 마일스톤 만들기
 
